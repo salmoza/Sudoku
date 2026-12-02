@@ -275,12 +275,12 @@ class App(tk.Tk):
 
     def play(self, res):
         (sol, steps), ms = res
-        try:    # the full arc consistency tree goes into one file, overwritten by every solve
+        try:    # the arc consistency log goes into one file, overwritten by every solve
             write_tree(TITLES[self.mode], self.start, steps, sol is not None, ms,
                        partial=sol is not None and any(v == 0 for row in sol for v in row))
-            saved = f" Tree saved to {os.path.basename(TREE_FILE)}."
+            saved = f" Log saved to {os.path.basename(TREE_FILE)}."
         except OSError:
-            saved = " Could not save the tree file."
+            saved = " Could not save the log file."
         if sol is None:
             self.busy = False
             return self.panel.set_status("No solution exists for this board." + saved)

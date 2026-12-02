@@ -18,14 +18,12 @@ def solve(board, use_backtracking=True):
     csp = CSP(board)
     filled = set(csp.initial_assignment())   # cells already set
 
-    # run AC-3, fill cells with one value, repeat until nothing new
-    while True:
-        if not ac3(csp, steps):
-            return None, steps
-        new = [x for x in csp.X if len(csp.D[x]) == 1 and x not in filled]
-        if not new:
-            break
-        for x in new:
+    # run AC-3 once, then note the cells that have one value left
+    # (assigning them changes no domain, so AC-3 is already at its fixed point: no second run needed)
+    if not ac3(csp, steps):
+        return None, steps
+    for x in csp.X:
+        if len(csp.D[x]) == 1 and x not in filled:
             steps.append(("assign", x, next(iter(csp.D[x]))))
             filled.add(x)
 
