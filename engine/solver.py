@@ -1,6 +1,5 @@
 # main solve function: AC-3 first, then backtracking if the board is not full
 
-import time
 from engine.board import find_conflicts
 from engine.csp import CSP
 from engine.ac3 import ac3

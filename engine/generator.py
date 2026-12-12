@@ -2,7 +2,7 @@
 # makes a random puzzle: random full board, then remove cells
 
 import random
-from engine.board import SIZE, copy_board
+from engine.board import SIZE
 from engine.csp import CSP
 from engine.backtracking import backtrack, count_solutions
 

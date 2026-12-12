@@ -3,24 +3,6 @@
 SIZE = 9
 BOX = 3
 
-
-def load_board(path):
-    # read board from a txt file, 9 lines, 0 or . = empty
-    board = []
-    with open(path) as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue  # skip empty lines
-            row = [0 if ch == "." else int(ch) for ch in line.replace(" ", "")]
-            if len(row) != SIZE:
-                raise ValueError(f"Bad row length: {line}")
-            board.append(row)
-    if len(board) != SIZE:
-        raise ValueError("Board must have 9 rows")
-    return board
-
-
 def print_board(board):
     # print the board in the console, with lines between the boxes
     for r in range(SIZE):

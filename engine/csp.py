@@ -36,10 +36,6 @@ class CSP:
         # neighbors must have different values
         return vi != vj
 
-    def is_consistent(self, var, value, assignment):
-        # no assigned neighbor has the same value
-        return all(assignment.get(n) != value for n in self.neighbors[var])
-
     def initial_assignment(self):
         # the given numbers
         return {x: next(iter(d)) for x, d in self.D.items() if len(d) == 1}
@@ -47,9 +43,6 @@ class CSP:
     def copy_domains(self):
         # backup, used to undo changes in backtracking
         return {x: set(d) for x, d in self.D.items()}
-
-    def has_empty_domain(self):
-        return any(len(d) == 0 for d in self.D.values())
 
     def is_solved(self):
         return all(len(d) == 1 for d in self.D.values())
