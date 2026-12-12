@@ -27,8 +27,8 @@ def backtrack(csp, log=None, randomize=False):
     # returns True if it finds a solution (stored in csp.D)
     if csp.is_solved():
         return True
-    var = select_unassigned_variable(csp)
-    for value in order_domain_values(csp, var, randomize):
+    var = select_unassigned_variable(csp)   # MRV
+    for value in order_domain_values(csp, var, randomize):  # LCV
         saved = csp.copy_domains()
         csp.D[var] = {value}
         if log is not None:
